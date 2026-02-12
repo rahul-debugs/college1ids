@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Access</title>
+</head>
+<body>
+    <h2>⚠ Suspicious Activity Detected</h2>
+    <p>Are you the real user?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button name="verify" value="its_me">It's Me</button>
+        <button name="verify" value="not_me">Not Me</button>
+    </form>
+</body>
+</html>

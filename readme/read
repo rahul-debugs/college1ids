@@ -1,0 +1,105 @@
+how can i run
+python manage.py runserver 0.0.0.0:8000
+
+
+to see in the browser command is
+http://192.168.1.2:8000/camera/
+
+
+to set up files
+
+You want:
+
+Laptop A → IoT Camera Server (Django)
+Laptop B → Attacker
+Rule:
+
+Normal access → show “Camera Streaming (Safe)” only (no real video)
+
+If 10+ requests → show “⚠ Suspicious Activity – Verify”
+
+If verified → show real camera
+
+If not → show “Unauthorized access attempt”
+
+This is 100% possible and EASY for demo.
+
+🧠 System Architecture
+
+Laptop A:
+
+Django server
+
+OpenCV camera
+
+Request counter
+
+Simple verification page
+
+Laptop B:
+
+Send multiple requests (refresh or script)
+
+🛠 STEP 1 — Create Django Project (Laptop A)
+
+Open terminal:
+
+python -m venv env
+env\Scripts\activate
+pip install django opencv-python
+django-admin startproject iot_ids
+cd iot_ids
+python manage.py startapp camera
+
+
+Add app in settings.py:
+
+
+to test 
+
+🚀 STEP 5 — PowerShell 5 Attack Types
+Run these separately from Laptop B:
+
+
+1️⃣ Small DoS
+ 
+for ($i=1; $i -le 20; $i++) {
+Invoke-WebRequest "http://192.168.1.2:8000/camera"
+}
+
+
+2️⃣ Brute Force
+ 
+for ($i=1; $i -le 40; $i++) {
+Invoke-WebRequest "http://192.168.1.2:8000/camera/"
+}
+
+
+3️⃣ Rapid Refresh
+ 
+for ($i=1; $i -le 60; $i++) {
+Invoke-WebRequest "http://192.168.1.2:8000/camera/"
+}
+
+
+4️⃣ Suspicious Activity
+ 
+for ($i=1; $i -le 90; $i++) {
+Invoke-WebRequest "http://192.168.188.244:8000/camera/"
+}
+
+
+5️⃣ Heavy Attack
+ 
+for ($i=1; $i -le 150; $i++) {
+Invoke-WebRequest "http://192.168.188.244:8000/camera/"
+}
+
+
+🎯 FINAL RESULT
+When new run → dashboard empty
+When attack → specific attack type shown
+Clear Logs → reset dashboard
+Multiple attack types visible
+Looks professional
+

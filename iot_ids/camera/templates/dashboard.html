@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IOT IDS CYBER INTELLIGENCE PANEL</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #22c55e;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: #1e293b;
+            border: 1px solid #22c55e;
+            color: #22c55e;
+            padding: 8px 12px;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        .btn:hover {
+            background-color: #22c55e;
+            color: black;
+        }
+
+        .panel {
+            background-color: #1e293b;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #334155;
+        }
+
+        .critical { color: rgb(224, 42, 42); }
+        .high { color: orange; }
+        .medium { color: yellow; }
+        .low { color: lightgreen; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #111827;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #334155;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>IOT Based IDS CYBER INTELLIGENCE PANEL</h1>
+    <div>
+        <a href="/camera/" class="btn">CAMERA</a>
+        <a href="/metrics/" class="btn">ML METRICS</a>
+        <a href="/clear/" class="btn">CLEAR LOGS</a>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>System Severity Level:
+        {% if severity == "CRITICAL" %}
+            <span class="critical">{{ severity }}</span>
+        {% elif severity == "HIGH" %}
+            <span class="high">{{ severity }}</span>
+        {% elif severity == "MEDIUM" %}
+            <span class="medium">{{ severity }}</span>
+        {% elif severity == "LOW" %}
+            <span class="low">{{ severity }}</span>
+        {% else %}
+            <span>{{ severity }}</span>
+        {% endif %}
+    </h2>
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Attacks</h3>
+        <p>{{ total_logs }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Unique Attacker IPs</h3>
+        <p>{{ unique_ips }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Most Frequent Attack</h3>
+        <p>
+        {% if most_dangerous %}
+            {{ most_dangerous.attack_type }} ({{ most_dangerous.count }})
+        {% else %}
+            None
+        {% endif %}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Latest Attack Time</h3>
+        <p>
+        {% if latest_attack %}
+            {{ latest_attack }}
+        {% else %}
+            No Attacks
+        {% endif %}
+        </p>
+    </div>
+
+</div>
+
+<div class="panel">
+    <h2>Attack Type Breakdown</h2>
+    {% for attack in attack_summary %}
+        <p>{{ attack.attack_type }} : {{ attack.count }} Attempts</p>
+    {% empty %}
+        <p>No Attack Data Available</p>
+    {% endfor %}
+</div>
+
+<h2>ATTACK LOG RECORDS</h2>
+
+<table>
+    <tr>
+        <th>ATTACK TYPE</th>
+        <th>ATTACKER IP</th>
+        <th>TIMESTAMP</th>
+    </tr>
+
+    {% for log in logs %}
+    <tr>
+        <td>{{ log.attack_type }}</td>
+        <td>{{ log.attacker_ip }}</td>
+        <td>{{ log.timestamp }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">NO INTRUSION LOGS FOUND</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
